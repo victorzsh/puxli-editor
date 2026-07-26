@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { track } from "@vercel/analytics";
 import { Check, Download, Loader2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -95,6 +96,11 @@ export function MediaHandoffReceiver() {
 
 	useEffect(() => {
 		if (!request) return;
+
+		track("editor_opened_from_puxli", {
+			import_method: "manual",
+			source: "download_handoff",
+		});
 
 		let received = false;
 		const fallbackTimer = window.setTimeout(() => {

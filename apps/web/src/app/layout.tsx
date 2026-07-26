@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Toaster } from "../components/ui/sonner";
 import { TooltipProvider } from "../components/ui/tooltip";
@@ -53,6 +54,7 @@ export default function RootLayout({
 						data-track-sessions={false}
 					/>
 					{children}
+					<Analytics />
 				</TooltipProvider>
 			</body>
 		</html>
