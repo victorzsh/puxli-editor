@@ -5,8 +5,8 @@ export const SITE_INFO = {
 	description:
 		"A fast, private video editor that runs directly in your browser.",
 	url: SITE_URL,
-	openGraphImage: "/open-graph/default.jpg",
-	twitterImage: "/open-graph/default.jpg",
+	openGraphImage: "/puxli-studio-workspace.webp",
+	twitterImage: "/puxli-studio-workspace.webp",
 	favicon: "/favicon.ico",
 };
 

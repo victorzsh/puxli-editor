@@ -13,7 +13,6 @@ import { DeleteProjectDialog } from "@/project/components/delete-project-dialog"
 import { useRouter } from "next/navigation";
 import { ExportButton } from "./export-button";
 import { FeedbackPopover } from "@/feedback/components/feedback-popover";
-import { ThemeToggle } from "../theme-toggle";
 import { toast } from "sonner";
 import { useEditor } from "@/editor/use-editor";
 import { CommandIcon, Logout05Icon } from "@hugeicons/core-free-icons";
@@ -24,16 +23,19 @@ import { PuxliLogo } from "../puxli-logo";
 
 export function EditorHeader() {
 	return (
-		<header className="bg-background/95 flex h-14 items-center justify-between border-b px-2 backdrop-blur-md">
+		<header className="flex h-14 items-center justify-between border-b border-white/8 bg-[#100f0c] px-2">
 			<div className="flex min-w-0 items-center gap-1">
 				<ProjectDropdown />
 				<div className="mx-1 h-5 w-px bg-border" />
 				<EditableProjectName />
 			</div>
 			<nav className="flex items-center gap-2">
+				<span className="hidden items-center gap-2 px-2 text-[11px] font-medium text-muted-foreground lg:flex">
+					<span className="size-1.5 bg-[#56a36b]" />
+					Local project
+				</span>
 				<FeedbackPopover />
 				<ExportButton />
-				<ThemeToggle />
 			</nav>
 		</header>
 	);

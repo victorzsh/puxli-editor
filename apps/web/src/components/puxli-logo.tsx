@@ -19,7 +19,7 @@ export function PuxliLogo({
 			/>
 			{compact ? null : (
 				<span className="text-[15px] leading-none font-extrabold">
-					Puxli <span className="text-primary">Studio</span>
+					Puxli <span className="text-[#ff654d]">Studio</span>
 				</span>
 			)}
 		</span>
