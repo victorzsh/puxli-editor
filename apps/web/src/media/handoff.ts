@@ -34,6 +34,26 @@ export function isAllowedPuxliOrigin(origin: string): boolean {
 	return allowedOrigins.has(origin);
 }
 
+export function isAllowedPuxliMediaUrl(value: string): boolean {
+	try {
+		const url = new URL(value);
+		const configuredOrigin = process.env.NEXT_PUBLIC_PUXLI_MEDIA_ORIGIN;
+		if (configuredOrigin && url.origin === new URL(configuredOrigin).origin) {
+			return url.protocol === "https:";
+		}
+		if (
+			process.env.NODE_ENV !== "production" &&
+			url.protocol === "http:" &&
+			(url.hostname === "localhost" || url.hostname === "127.0.0.1")
+		) {
+			return true;
+		}
+		return false;
+	} catch {
+		return false;
+	}
+}
+
 export function readPuxliHandoffRequest(
 	search: string,
 ): PuxliHandoffRequest | null {

@@ -18,6 +18,7 @@ import { useEditor } from "@/editor/use-editor";
 import {
 	PUXLI_EDITOR_READY_MESSAGE,
 	PUXLI_MEDIA_HANDOFF_MESSAGE,
+	isAllowedPuxliMediaUrl,
 	readPuxliHandoffRequest,
 } from "@/media/handoff";
 import { importMediaFilesToTimeline } from "@/media/import-to-timeline";
@@ -28,6 +29,7 @@ type PuxliMediaMessage = {
 	type?: string;
 	nonce?: string;
 	blob?: Blob | null;
+	sourceUrl?: string;
 	filename?: string;
 	mimeType?: string;
 };
@@ -67,6 +69,30 @@ export function MediaHandoffReceiver() {
 		}
 	}, [editor, finish]);
 
+	const importSourceUrl = useCallback(async ({
+		sourceUrl,
+		filename,
+		mimeType,
+	}: {
+		sourceUrl: string;
+		filename: string;
+		mimeType?: string;
+	}) => {
+		setState("importing");
+		try {
+			const response = await fetch(sourceUrl);
+			if (!response.ok) throw new Error(`Media transfer failed (${response.status})`);
+			const blob = await response.blob();
+			const file = new File([blob], filename, {
+				type: mimeType || blob.type || "video/mp4",
+			});
+			await importFiles([file]);
+		} catch (error) {
+			console.error("Puxli media transfer failed:", error);
+			setState("error");
+		}
+	}, [importFiles]);
+
 	useEffect(() => {
 		if (!request) return;
 
@@ -87,16 +113,24 @@ export function MediaHandoffReceiver() {
 
 			received = true;
 			window.clearTimeout(fallbackTimer);
-			const { blob, filename = "puxli-video.mp4", mimeType } = event.data;
-			if (!(blob instanceof Blob)) {
-				setState("manual");
+			const {
+				blob,
+				sourceUrl,
+				filename = "puxli-video.mp4",
+				mimeType,
+			} = event.data;
+			if (blob instanceof Blob) {
+				const file = new File([blob], filename, {
+					type: mimeType || blob.type || "video/mp4",
+				});
+				void importFiles([file]);
 				return;
 			}
-
-			const file = new File([blob], filename, {
-				type: mimeType || blob.type || "video/mp4",
-			});
-			void importFiles([file]);
+			if (sourceUrl && isAllowedPuxliMediaUrl(sourceUrl)) {
+				void importSourceUrl({ sourceUrl, filename, mimeType });
+				return;
+			}
+			setState("manual");
 		};
 
 		window.addEventListener("message", handleMessage);
@@ -109,7 +143,7 @@ export function MediaHandoffReceiver() {
 			window.clearTimeout(fallbackTimer);
 			window.removeEventListener("message", handleMessage);
 		};
-	}, [importFiles, request]);
+	}, [importFiles, importSourceUrl, request]);
 
 	if (!request) return null;
 
@@ -117,7 +151,7 @@ export function MediaHandoffReceiver() {
 		state === "waiting"
 			? "The download is staying on your device while Puxli prepares the project."
 			: state === "importing"
-				? "Reading the video and placing it on the timeline. Nothing is being uploaded."
+				? "Securely transferring the video into this browser and placing it on the timeline. Puxli does not store the file."
 				: state === "done"
 					? "The video is ready on your timeline."
 					: "The browser could not transfer the download automatically. Select the file from your Downloads folder.";
