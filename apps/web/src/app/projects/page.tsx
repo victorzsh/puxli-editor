@@ -25,14 +25,6 @@ import { formatTimecode, mediaTimeToSeconds } from "opencut-wasm";
 import { formatDate } from "@/utils/date";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-	Breadcrumb,
-	BreadcrumbItem,
-	BreadcrumbLink,
-	BreadcrumbList,
-	BreadcrumbPage,
-	BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import {
 	Calendar04Icon,
 	GridViewIcon,
 	LeftToRightListDashIcon,
@@ -66,7 +58,7 @@ import { DeleteProjectDialog } from "@/project/components/delete-project-dialog"
 import { ProjectInfoDialog } from "@/project/components/project-info-dialog";
 import { RenameProjectDialog } from "@/project/components/rename-project-dialog";
 import { cn } from "@/utils/ui";
-import { ChangelogNotification } from "@/changelog/components/changelog-notification";
+import { PuxliLogo } from "@/components/puxli-logo";
 const formatProjectDuration = ({
 	duration,
 }: {
@@ -107,10 +99,9 @@ export default function ProjectsPage() {
 		<div className="bg-background min-h-screen">
 			<MigrationDialog />
 			<StoragePersistenceDialog />
-			<ChangelogNotification />
 			<ProjectsHeader />
 			<ProjectsToolbar projectIds={projectsToDisplay.map((p) => p.id)} />
-			<main className="mx-auto px-4 pt-2 pb-6 flex flex-col gap-4">
+			<main className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-4 pt-2 pb-8">
 				{isLoading || !isInitialized ? (
 					<ProjectsSkeleton />
 				) : projectsToDisplay.length === 0 ? (
@@ -119,7 +110,7 @@ export default function ProjectsPage() {
 					<div
 						className={
 							viewMode === "grid"
-								? "xs:grid-cols-2 grid grid-cols-1 gap-6 sm:grid-cols-3 lg:grid-cols-4 px-4"
+								? "xs:grid-cols-2 grid grid-cols-1 gap-4 px-2 sm:grid-cols-3 lg:grid-cols-4"
 								: "flex flex-col"
 						}
 					>
@@ -141,36 +132,29 @@ function ProjectsHeader() {
 	const { viewMode, isHydrated, setViewMode } = useProjectsStore();
 
 	return (
-		<header className="sticky top-0 z-20 px-8 bg-background flex flex-col gap-2">
-			<div className="flex items-center justify-between h-16 pt-2">
-				<div className="flex items-center gap-5">
-					<Breadcrumb>
-						<BreadcrumbList>
-							<BreadcrumbItem>
-								<BreadcrumbLink asChild>
-									<Link href="/" className="text-sm sm:text-base">
-										Home
-									</Link>
-								</BreadcrumbLink>
-							</BreadcrumbItem>
-							<BreadcrumbSeparator />
-							<BreadcrumbItem>
-								<BreadcrumbPage className="text-sm sm:text-base font-medium">
-									All projects
-								</BreadcrumbPage>
-							</BreadcrumbItem>
-						</BreadcrumbList>
-					</Breadcrumb>
+		<header className="sticky top-0 z-20 flex flex-col gap-2 border-b bg-background/95 px-4 backdrop-blur-md sm:px-6">
+			<div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between">
+				<div className="flex min-w-0 items-center gap-5">
+					<Link href="/" aria-label="Puxli Studio home">
+						<PuxliLogo className="[&>span]:hidden sm:[&>span]:inline" />
+					</Link>
+					<div className="hidden h-5 w-px bg-border sm:block" />
+					<div className="hidden sm:block">
+						<p className="text-xs font-medium text-muted-foreground">
+							Workspace
+						</p>
+						<h1 className="text-sm font-semibold">Your projects</h1>
+					</div>
 
-					<div className="hidden md:flex items-center rounded-md border p-1 px-1.5 h-10">
+					<div className="hidden h-10 items-center rounded-md bg-secondary p-1 md:flex">
 						{VIEW_MODE_OPTIONS.map(({ mode, icon, label }) => (
 							<Button
 								key={mode}
 								variant="ghost"
 								size="icon"
 								className={cn(
-									"rounded-sm hover:bg-background",
-									isHydrated && viewMode === mode && "!bg-accent",
+									"rounded-sm shadow-none hover:bg-background",
+									isHydrated && viewMode === mode && "!bg-background shadow-sm",
 								)}
 								onClick={() => setViewMode({ viewMode: mode })}
 								aria-label={label}
@@ -187,7 +171,9 @@ function ProjectsHeader() {
 					<NewProjectButton />
 				</div>
 			</div>
-			<SearchBar className="block md:hidden mb-4" />
+			<div className="mx-auto w-full max-w-[1440px]">
+				<SearchBar className="mb-4 block md:hidden" />
+			</div>
 		</header>
 	);
 }
@@ -226,7 +212,7 @@ function ProjectsToolbar({ projectIds }: { projectIds: string[] }) {
 	};
 
 	return (
-		<div className="sticky top-16 z-10 flex items-center justify-between px-6 h-14 pt-2 bg-background">
+		<div className="sticky top-16 z-10 mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between bg-background/95 px-4 pt-2 backdrop-blur-md sm:px-6">
 			<div className="flex items-center gap-2">
 				<Label
 					className="flex items-center gap-3 cursor-pointer px-2"
@@ -518,9 +504,10 @@ function NewProjectButton() {
 	return (
 		<Button
 			size="lg"
-			className="flex px-5 md:px-6"
+			className="flex px-4 md:px-5"
 			onClick={handleCreateProject}
 		>
+			<HugeiconsIcon icon={PlusSignIcon} className="size-4" />
 			<span className="text-sm font-medium hidden md:block">New project</span>
 			<span className="text-sm font-medium block md:hidden">New</span>
 		</Button>
@@ -578,8 +565,8 @@ function ProjectItem({
 	};
 
 	const gridContent = (
-		<Card className="bg-background overflow-hidden border-none p-0">
-			<div className="bg-muted relative aspect-video">
+		<Card className="overflow-hidden bg-card p-2 transition-[background-color,box-shadow,transform] duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_12px_32px_rgba(21,19,15,0.12),0_0_0_1px_rgba(21,19,15,0.08)] dark:group-hover:shadow-[0_12px_32px_rgba(0,0,0,0.3),0_0_0_1px_rgba(255,255,255,0.12)]">
+			<div className="relative aspect-video overflow-hidden rounded-sm bg-muted outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
 				<div className="absolute inset-0">
 					{project.thumbnail ? (
 						<Image
@@ -602,13 +589,13 @@ function ProjectItem({
 				)}
 			</div>
 
-			<CardContent className="flex flex-col gap-2 px-0 pt-4">
+			<CardContent className="flex flex-col gap-1.5 px-1 pt-3 pb-1">
 				<h3 className="group-hover:text-foreground/90 line-clamp-2 text-sm leading-snug font-medium">
 					{project.name}
 				</h3>
 				<div className="text-muted-foreground flex items-center gap-1.5 text-sm">
 					<HugeiconsIcon icon={Calendar04Icon} className="size-4" />
-					<span>Created {formatDate({ date: project.createdAt })}</span>
+					<span>{formatDate({ date: project.createdAt })}</span>
 				</div>
 			</CardContent>
 		</Card>
@@ -923,18 +910,15 @@ function ProjectsSkeleton() {
 	);
 
 	return (
-		<div className="px-4 xs:grid-cols-2 grid grid-cols-1 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+		<div className="xs:grid-cols-2 grid grid-cols-1 gap-4 px-2 sm:grid-cols-3 lg:grid-cols-4">
 			{skeletonIds.map((skeletonId) => (
-				<Card
-					key={skeletonId}
-					className="bg-background overflow-hidden border-none p-0"
-				>
+				<Card key={skeletonId} className="overflow-hidden bg-card p-2">
 					<div className="bg-muted relative aspect-video">
 						<div className="absolute inset-0">
 							<Skeleton className="bg-muted/50 size-full" />
 						</div>
 					</div>
-					<CardContent className="flex flex-col gap-2 px-0 pt-4">
+					<CardContent className="flex flex-col gap-2 px-1 pt-3 pb-1">
 						<Skeleton className="bg-muted/50 h-4 w-3/4" />
 						<div className="text-muted-foreground flex items-center gap-1.5">
 							<Skeleton className="bg-muted/50 size-4" />
@@ -978,7 +962,8 @@ function EmptyState() {
 					<div className="flex flex-col items-center gap-3">
 						<h3 className="text-lg font-medium">No results found</h3>
 						<p className="text-muted-foreground max-w-md">
-							Your search for "{searchQuery}" did not return any results.
+							Your search for &quot;{searchQuery}&quot; did not return any
+							results.
 						</p>
 					</div>
 				</div>
@@ -994,18 +979,15 @@ function EmptyState() {
 	}
 
 	return (
-		<div className="flex flex-col items-center justify-center gap-6 py-16 text-center">
-			<div className="flex flex-col items-center gap-2">
-				<div className="bg-muted/30 flex size-16 items-center justify-center rounded-full">
-					<HugeiconsIcon
-						icon={Video01Icon}
-						className="text-muted-foreground size-8"
-					/>
+		<div className="flex flex-col items-center justify-center gap-6 py-20 text-center">
+			<div className="flex flex-col items-center gap-3">
+				<div className="flex size-14 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-[0_6px_16px_rgba(255,101,77,0.24)]">
+					<HugeiconsIcon icon={Video01Icon} className="size-7" />
 				</div>
-				<h3 className="text-lg font-medium">No projects yet</h3>
+				<h3 className="text-xl font-semibold">Create your first cut</h3>
 				<p className="text-muted-foreground max-w-md">
-					Start creating your first project. Import media, edit, and export your
-					videos. All privately.
+					Import a clip, shape it on the timeline and export the finished video.
+					Your project stays in this browser.
 				</p>
 			</div>
 			<Button size="lg" className="gap-2" onClick={handleCreateProject}>
