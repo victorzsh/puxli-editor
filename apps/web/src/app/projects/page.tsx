@@ -96,7 +96,7 @@ export default function ProjectsPage() {
 	}, [editor.project]);
 
 	return (
-		<div className="bg-background min-h-screen">
+		<div className="min-h-screen bg-[#0d0c0a]">
 			<MigrationDialog />
 			<StoragePersistenceDialog />
 			<ProjectsHeader />
@@ -132,18 +132,18 @@ function ProjectsHeader() {
 	const { viewMode, isHydrated, setViewMode } = useProjectsStore();
 
 	return (
-		<header className="sticky top-0 z-20 flex flex-col gap-2 border-b bg-background/95 px-4 backdrop-blur-md sm:px-6">
-			<div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between">
+		<header className="sticky top-0 z-20 flex flex-col gap-2 border-b border-white/8 bg-[#100f0c]/96 px-4 backdrop-blur-md sm:px-6">
+			<div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between">
 				<div className="flex min-w-0 items-center gap-5">
 					<Link href="/" aria-label="Puxli Studio home">
 						<PuxliLogo className="[&>span]:hidden sm:[&>span]:inline" />
 					</Link>
-					<div className="hidden h-5 w-px bg-border sm:block" />
+					<div className="hidden h-7 w-px bg-border sm:block" />
 					<div className="hidden sm:block">
-						<p className="text-xs font-medium text-muted-foreground">
-							Workspace
+						<p className="font-mono text-[10px] font-semibold tracking-[0.08em] text-[#ff806d] uppercase">
+							Local workspace
 						</p>
-						<h1 className="text-sm font-semibold">Your projects</h1>
+						<h1 className="mt-0.5 text-sm font-semibold">Project library</h1>
 					</div>
 
 					<div className="hidden h-10 items-center rounded-md bg-secondary p-1 md:flex">
@@ -212,7 +212,7 @@ function ProjectsToolbar({ projectIds }: { projectIds: string[] }) {
 	};
 
 	return (
-		<div className="sticky top-16 z-10 mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between bg-background/95 px-4 pt-2 backdrop-blur-md sm:px-6">
+		<div className="sticky top-[72px] z-10 mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between bg-[#0d0c0a]/95 px-4 pt-2 backdrop-blur-md sm:px-6">
 			<div className="flex items-center gap-2">
 				<Label
 					className="flex items-center gap-3 cursor-pointer px-2"

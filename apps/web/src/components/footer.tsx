@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { Github } from "lucide-react";
 import { PuxliLogo } from "./puxli-logo";
-import { SOCIAL_LINKS } from "@/site/social";
 
 export function Footer() {
 	return (
@@ -18,15 +16,7 @@ export function Footer() {
 						href="https://puxli.xyz"
 						className="transition-colors hover:text-[#f5eddd]"
 					>
-						Puxli
-					</Link>
-					<Link
-						href={SOCIAL_LINKS.github}
-						target="_blank"
-						aria-label="Puxli Studio source code"
-						className="transition-colors hover:text-[#f5eddd]"
-					>
-						<Github className="size-4" />
+						Back to puxli.xyz
 					</Link>
 				</div>
 			</div>
