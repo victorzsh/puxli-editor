@@ -49,6 +49,17 @@ const nextConfig: NextConfig = {
 			},
 		],
 	},
+	webpack: (config) => {
+		config.experiments = {
+			...config.experiments,
+			asyncWebAssembly: true,
+		};
+		config.module.rules.push({
+			test: /opencut_wasm_bg\.wasm$/,
+			type: "webassembly/async",
+		});
+		return config;
+	},
 };
 
 export default withContentCollections(withBotId(nextConfig));

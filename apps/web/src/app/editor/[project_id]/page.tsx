@@ -33,6 +33,7 @@ import {
 	bookmarkNotesPreviewOverlay,
 	getBookmarkPreviewOverlaySource,
 } from "@/timeline/bookmarks/index";
+import { MediaHandoffReceiver } from "@/media/components/media-handoff-receiver";
 
 export default function Editor() {
 	const params = useParams();
@@ -49,6 +50,7 @@ export default function Editor() {
 					</div>
 					<Onboarding />
 					<MigrationDialog />
+					<MediaHandoffReceiver />
 				</div>
 			</EditorProvider>
 		</MobileGate>
