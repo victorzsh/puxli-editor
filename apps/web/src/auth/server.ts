@@ -36,7 +36,7 @@ export const auth = betterAuth({
 		},
 	},
 	baseURL: webEnv.NEXT_PUBLIC_SITE_URL,
-	appName: "OpenCut",
+	appName: "Puxli Studio",
 	trustedOrigins: [webEnv.NEXT_PUBLIC_SITE_URL],
 });
 
